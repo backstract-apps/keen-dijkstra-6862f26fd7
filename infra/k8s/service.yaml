@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: keen-dijkstra-6862f26fd7-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: keen-dijkstra-6862f26fd7
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

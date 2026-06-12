@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: keen-dijkstra-6862f26fd7-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-2-backstractelb-33a620-coll-ae7ad71e81444a90a5ce55fde459b45d/ # e.g. /infallible-naveen-... keen-dijkstra-6862f26fd7/
+  scaleTargetRef:
+    name: keen-dijkstra-6862f26fd7-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: keen-dijkstra-6862f26fd7-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
